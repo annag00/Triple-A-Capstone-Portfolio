@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Triple A · Capstone Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1f;--bg2:#10163a;--card:rgba(24,30,68,.62);--line:rgba(180,190,255,.2);--text:#e8ebff;--mute:#a9b1dd;--gold:#f6d98b;--lav:#b9a6ff;--teal:#8fe3e0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:radial-gradient(ellipse at 20% 0%,#1d2260 0%,var(--bg) 55%) fixed,var(--bg);color:var(--text);font:400 16px/1.65 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.shoot{position:fixed;top:8%;left:-10%;width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(25deg);opacity:0;z-index:0;animation:sh 9s linear infinite}
+.shoot.b{top:30%;animation-delay:5s;animation-duration:12s}
+@keyframes sh{0%{opacity:0;transform:translate(0,0) rotate(25deg)}3%{opacity:1}12%{opacity:0;transform:translate(70vw,35vw) rotate(25deg)}100%{opacity:0}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,11,31,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:10px 14px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--mute);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px}
+nav a:hover{color:var(--gold);background:rgba(255,255,255,.06)}
+nav b{font-family:'Cormorant Garamond',Georgia,serif;color:var(--gold);font-size:19px;margin-right:10px;align-self:center}
+main,header,footer{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding-top:90px;padding-bottom:70px}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--teal)}
+h1{font:600 clamp(40px,8vw,76px)/1.05 'Cormorant Garamond',Georgia,serif;margin:14px 0;background:linear-gradient(90deg,#fff,var(--gold) 60%,var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:620px;margin:0 auto;color:var(--mute);font-size:18px}
+.team{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);padding:6px 16px;border-radius:99px;font-size:14px}
+section{padding:54px 0 10px}
+.tag{font-size:12px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+h2{font:600 clamp(30px,5vw,44px)/1.15 'Cormorant Garamond',Georgia,serif;margin:6px 0 4px}
+h2::after{content:"✦ · · ✧ · ✦";display:block;font:14px Inter;color:var(--lav);letter-spacing:.4em;margin-top:8px}
+h3{font:600 22px 'Cormorant Garamond',Georgia,serif;color:var(--gold);margin:26px 0 8px}
+p{margin:.5em 0}.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0;backdrop-filter:blur(4px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid .card{margin:0}
+.quote{border-left:3px solid var(--gold);background:rgba(246,217,139,.06);padding:14px 18px;border-radius:0 12px 12px 0;margin:12px 0}
+.quote b{color:var(--gold)}
+ul{padding-left:20px;margin:.4em 0}li{margin:.25em 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:4px 18px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+summary::before{content:"✦ ";color:var(--gold)}
+details[open] summary{color:var(--gold)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:rgba(185,166,255,.14);color:var(--gold);font-weight:600}
+td.n,th.n{text-align:center}
+.bar{display:grid;grid-template-columns:minmax(120px,230px) 1fr 40px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar i{display:block;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--lav),var(--gold));box-shadow:0 0 12px rgba(185,166,255,.5)}
+.ph{border:2px dashed var(--line);border-radius:14px;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:14px;padding:16px;margin:10px 0}
+.big{font:600 44px 'Cormorant Garamond',serif;color:var(--gold);line-height:1}
+.soon{opacity:.85;text-align:center;padding:30px}
+footer{text-align:center;color:var(--mute);padding:60px 20px 50px;font-size:14px}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div class="shoot"></div><div class="shoot b"></div>
+
+<nav>
+<b>✦ Triple A</b>
+<a href="#a">A · Problem</a><a href="#b">B · Existing Solutions</a><a href="#c">C · Specifications</a><a href="#d">D · Concepts</a><a href="#e">E · STEM Careers</a><a href="#f">F · Life Cycle & Ethics</a><a href="#g">G · Prototype</a>
+</nav>
+
+<header>
+<div class="eyebrow">Engineering Capstone Portfolio</div>
+<h1>Quiet Stars for Restless Minds</h1>
+<p class="sub">Our team is designing an affordable, portable, discreet fidget — a necklace with interchangeable pendants — to help people manage stress and restlessness while they stay focused.</p>
+<div class="team"><span class="chip">Team Triple A</span><span class="chip">Anna Gnip</span><span class="chip">Aalyiah Singleton</span><span class="chip">Audrey Riley</span></div>
+</header>
+
+<main>
+
+<!-- ============ ELEMENT A ============ -->
+<section id="a">
+<div class="tag">Element A</div><h2>Identifying the Problem</h2>
+<p class="mute">We brainstormed everyday annoyances, narrowed them to five topics, and chose the one with the strongest research and need: stress and concentration.</p>
+
+<h3>Brainstorming a Topic</h3>
+<div class="grid">
+<div class="card"><b>Audrey’s list</b><br><span class="mute">Phone addiction, too many passwords, unzipped backpacks, sharing a room, burning your mouth, losing an earbud, procrastination, untied shoelaces, stuck jars, missed alarms.</span></div>
+<div class="card"><b>Aalyiah’s list</b><br><span class="mute">Tangled cables, mixed-up keys, finding the right makeup shade, hands hurting from grocery bags, sink splashes, dirty shoes in the house.</span></div>
+<div class="card"><b>Anna’s list</b><br><span class="mute">Folding clothes, mosquitos, losing small things, eraser smudges, breaking lead, snapping hair ties, loud sounds, slow walkers, falling AirPods, muddy fields.</span></div>
+</div>
+<div class="card"><b>Five topics worth pursuing:</b> stress and concentration · dirty shoes inside the house · tangled cables · hands hurting from grocery bags · losing small belongings.</div>
+
+<h3>Problem Statement</h3>
+<div class="quote">When people experience stress from multiple responsibilities, overwhelming tasks, or distracting thoughts, they may have difficulty maintaining concentration and completing their work. In environments that require sustained attention, individuals may struggle to manage stress and restlessness without disrupting their own focus or distracting others. There is a need to investigate accessible, discreet ways to help people manage stress and restlessness while remaining focused on their tasks.</div>
+<h3>Design Statement</h3>
+<div class="quote">Our team will design and prototype an affordable, portable fidget toy with interactive tactile features that users can operate discreetly while studying, working, or participating in other activities that require attention. The product will provide a convenient sensory activity during stressful or restless moments while minimizing noise and distractions to the user and those nearby.</div>
+
+<h3>Research Highlights</h3>
+<div class="grid">
+<div class="card"><b>Stress & focus</b><p class="mute">Elevated stress can hurt working memory, divided attention, and recall, making schoolwork harder to complete.</p></div>
+<div class="card"><b>Fidgets: mixed evidence</b><p class="mute">A 2025 meta-analysis of 10 studies (509 participants) found an overall effect near zero, with results varying by person — so we test, not assume.</p></div>
+<div class="card"><b>Self-soothing touch</b><p class="mute">A 2026 trial of 78 adults found self-soothing touch reduced momentary stress about as much as brief meditation. It wasn’t a fidget study, so it’s background, not proof.</p></div>
+</div>
+<details><summary>Why this need exists & our market</summary>
+<p>School demands long stretches of concentration. Our first market is middle and high school students, followed by desk workers and adults who like having something to manipulate while thinking. A survey will keep estimating local demand honest instead of assuming everyone buys one. Competitors include fidget spinners, stress balls, and sensory rings, so we aim to stand out through quiet operation, portability, and combined tactile features.</p></details>
+<details><summary>Expert opinions</summary>
+<ul><li><b>APA (2024):</b> prolonged stress can cause trouble concentrating, irritability, and fatigue — but this does not prove fidgets treat stress.</li>
+<li><b>Peggy Morris, Tufts (2017):</b> small movements may help some children refocus, but effectiveness depends on the individual and must be tested.</li>
+<li><b>Kriescher et al. (2023):</b> evidence is insufficient to call fidgets universal classroom tools.</li></ul>
+<p class="mute">Takeaway: build something quiet, simple, and comfortable — then test it with real users.</p></details>
+<details><summary>Professional correspondence (Oct 25, 2026)</summary>
+<p>We reached out to an occupational therapist and a retired psychotherapist, asking whether our problem is meaningful, why fidgets help some people and not others, which features matter for students, and what to avoid. <b>Status:</b> awaiting replies — responses will be summarized here.</p></details>
+<details><summary>Scholarly article: “The Neurobiology of Stress Management” (Esch & Stefano, 2010)</summary>
+<p>The article explains how the brain and body respond to stress and how strategies like exercise, relaxation, and social support connect to reward and motivation systems. It helps us understand why accessible stress tools are worth exploring, but it doesn’t test fidgets — so our prototype still needs its own testing.</p></details>
+
+<h3>Consumer Survey · 129 responses</h3>
+<div class="grid">
+<div class="card"><div class="big">129</div><span class="mute">responses, mostly high school students plus adults</span></div>
+<div class="card"><div class="big">74%</div><span class="mute">rated difficulty concentrating while stressed a 3 or higher out of 5 (95 of 129)</span></div>
+<div class="card"><div class="big">104</div><span class="mute">said it is at least somewhat important that a fidget be quiet (68 very + 36 somewhat)</span></div>
+</div>
+<h3 style="font-size:18px">What stresses people</h3><div id="b-stress"></div>
+<h3 style="font-size:18px">Features people want</h3><div id="b-feat"></div>
+<h3 style="font-size:18px">Price people would pay</h3><div id="b-price"></div>
+<p class="mute">Respondents wanted soft, quiet, durable, affordable designs. Complaints about existing fidgets: breaking, noise, rusting, getting sticky, and looking childish.</p>
+</section>
+
+<!-- ============ ELEMENT B ============ -->
+<section id="b">
+<div class="tag">Element B</div><h2>Existing Solutions</h2>
+<p class="mute">We reviewed six patents and compared their strengths and shortcomings.</p>
+<div class="tw"><table>
+<tr><th>Patent</th><th>Strengths</th><th>Shortcomings</th></tr>
+<tr><td>Four-beam spinner with buttons<br><span class="mute">USD872807S1</span></td><td>Spinning plus buttons and grooves</td><td>Little detail on function or materials</td></tr>
+<tr><td>Handheld touch object<br><span class="mute">USD827727S1</span></td><td>Buttons, moving ball, and gears; one-handed</td><td>Many parts add complexity</td></tr>
+<tr><td>Handheld roller<br><span class="mute">US11298289B2</span></td><td>Simple, portable rolling motion</td><td>No evidence on noise, durability, or stress relief</td></tr>
+<tr><td>Multisided fidget toy<br><span class="mute">USD985679S1</span></td><td>Switch, joystick, gears; clips on as a keychain</td><td>Too big for comfortable one-hand use</td></tr>
+<tr><td>Fidget gyroscope<br><span class="mute">USD993326S1</span></td><td>Quiet rings, compact, keyring attached</td><td>Fewer ways to interact</td></tr>
+<tr><td>Anxiety treatment kit<br><span class="mute">US20230174284A1</span></td><td>Squishies, oils, music, meditation tips</td><td>Bulky, and unproven for everyone</td></tr>
+</table></div>
+<div class="card"><b>Why current solutions fall short.</b> Spinners and pop-its can be noisy; stress balls and cubes can be bulky or break; doodling and breaks interrupt work; breathing and meditation take practice and may not satisfy physical restlessness. None fully deliver an <i>affordable, portable, quiet, discreet</i> tool.</div>
+<div class="card"><b>Proof of an extensive search:</b> six patent summary sheets with sources, a strengths-and-weaknesses comparison, and our 129-person stakeholder survey.</div>
+</section>
+
+<!-- ============ ELEMENT C ============ -->
+<section id="c">
+<div class="tag">Element C</div><h2>Design Specifications</h2>
+<p><b>Target consumer:</b> students and adults who feel stress, restlessness, or trouble concentrating and want a discreet, portable tactile tool. <span class="mute">Product name: to be decided.</span></p>
+<div class="tw"><table>
+<tr><th class="n">#</th><th>Criteria</th><th>Specification</th></tr>
+<tr><td class="n">1</td><td>Customer needs</td><td>Quiet enough for classrooms, libraries, and workplaces; comfortable, portable, durable, affordable</td></tr>
+<tr><td class="n">2</td><td>Performance</td><td>Tactile features (buttons, slides, dial); one-handed use without looking; effect on stress/focus must be tested</td></tr>
+<tr><td class="n">3</td><td>Safety, legal, ethical</td><td>No sharp edges, pinch points, or detachable small parts (choking hazard)</td></tr>
+<tr><td class="n">4</td><td>Durability & maintenance</td><td>Survives repeated use; easy to clean; resists dirt buildup and jamming</td></tr>
+<tr><td class="n">5</td><td>Ergonomics</td><td>Fits comfortably in one hand; no awkward finger motions or excess force</td></tr>
+<tr><td class="n">6</td><td>Size & weight</td><td>Pocket-sized, maximum 3 × 3 inches</td></tr>
+<tr><td class="n">7</td><td>Operating environment</td><td>Indoor spaces where people concentrate, without distracting noise</td></tr>
+<tr><td class="n">8</td><td>Target cost</td><td>$5–$10 consumer price (to be checked against material costs)</td></tr>
+<tr><td class="n">9</td><td>Aesthetics</td><td>Simple shape, comfortable surface, discreet look</td></tr>
+<tr><td class="n">10</td><td>Materials</td><td>3D-printed shell and parts where practical (PLA is one option)</td></tr>
+<tr><td class="n">11</td><td>Sustainability</td><td>Minimize prototype waste; consider recyclable materials</td></tr>
+<tr><td class="n">12</td><td>Product life</td><td>Works through everyday use; durability target to be set and tested</td></tr>
+</table></div>
+<h3>Constraints</h3>
+<div class="grid">
+<div class="card"><b>Time</b><br><span class="mute">Limits how complex the design can be.</span></div>
+<div class="card"><b>Materials & quantities</b><br><span class="mute">Limited to classroom supply, so fewer prototypes.</span></div>
+<div class="card"><b>Machines & tools</b><br><span class="mute">3D printer capability limits size, detail, and part count.</span></div>
+<div class="card"><b>Software</b><br><span class="mute">We can only use the CAD tools available to us.</span></div>
+</div>
+<details><summary>Possible stakeholders</summary>
+<p>Elementary, middle, high school, and college students · working adults · teachers · therapists and counselors · occupational therapists · parents and guardians · mechanical engineers · fidget manufacturers · retailers.</p></details>
+<details><summary>Ethical considerations in the specs</summary>
+<p>Noise and discomfort could make users abandon the product, so survey results guide our priorities. Loose parts are a choking risk, so we double-check part measurements. Jamming or breakage is reduced with thicker joints and cleaning tools. Size is addressed with hand-size measurements, including a child-size option.</p></details>
+</section>
+
+<!-- ============ ELEMENT D ============ -->
+<section id="d">
+<div class="tag">Element D</div><h2>Concept Development</h2>
+<h3>Brainstorm Highlights</h3>
+<p class="mute">Pocket “knife” fidget · fidget ring · bracelet or earring fidget · necklace fidget · phone case fidget · foot buttons · pen fidget (click, spinner, button) · picky-pad hybrid · fidget that plays calming music · spinner that transforms into a clicky cube.</p>
+<div class="ph">✦ Add concept sketches here ✦</div>
+
+<h3>SCAMMPER</h3>
+<div class="grid">
+<div class="card"><b>Substitute</b><br><span class="mute">Metal instead of 3D filament.</span></div>
+<div class="card"><b>Combine</b><br><span class="mute">3D modeling plus metal; spiky stim outer shell; necklace and keychain attachments.</span></div>
+<div class="card"><b>Adapt</b><br><span class="mute">Merge the spike stim with the necklace idea.</span></div>
+<div class="card"><b>Magnify</b><br><span class="mute">Add gems; shapes like diamonds, hearts, butterflies.</span></div>
+<div class="card"><b>Modify</b><br><span class="mute">Slick, small, trendy, silver or black.</span></div>
+<div class="card"><b>Put to other use</b><br><span class="mute">Reuse chains; works as accessory and fidget.</span></div>
+<div class="card"><b>Eliminate</b><br><span class="mute">Drop the chain; use a single attachment.</span></div>
+<div class="card"><b>Rearrange / Reverse</b><br><span class="mute">Moving parts could jam; making the whole necklace a fidget would be clunky.</span></div>
+</div>
+
+<h3>Top Three Concepts</h3>
+<div class="grid">
+<div class="card"><b>1 · Discreet Fidget Necklace</b><p class="mute">Sleek silver or black; doubles as jewelry or keychain; quiet and subtle.</p></div>
+<div class="card"><b>2 · Interchangeable Pocket Fidget</b><p class="mute">3D-printed base with swappable outer shells and textures.</p></div>
+<div class="card"><b>3 · Gem-Inspired Sensory Pendant</b><p class="mute">Diamond, heart, or butterfly shapes that look like everyday jewelry.</p></div>
+</div>
+
+<h3>Decision Matrix</h3>
+<div class="tw"><table>
+<tr><th>Design idea</th><th class="n">Total</th></tr>
+<tr><td>Pocket fidget</td><td class="n">20</td></tr>
+<tr><td>Pen fidget (pain stim, button, spinner)</td><td class="n">19.5</td></tr>
+<tr><td>Phone case fidget</td><td class="n">18</td></tr>
+<tr><td>Necklace / earring fidget · Picky-pad hybrid</td><td class="n">17.5</td></tr>
+<tr><td>Fidget ring</td><td class="n">17</td></tr>
+</table></div>
+<div class="card">✦ <b>Where we landed:</b> a <b>necklace with interchangeable fidget pendants</b> — a “pain stim” diamond and a slide-fidget star — combining the strongest ideas from the matrix, SCAMMPER, and our survey.</div>
+<div class="ph">✦ Add pendant sketches or CAD renders here ✦</div>
+<details><summary>Concept test survey</summary><p>Participants rate each concept from 1–5 on appearance, comfort, portability, discreetness, ease of use, quietness, and overall appeal, then tell us their favorite, the least distracting, and what to change. Experts are also asked about design issues before prototyping.</p></details>
+</section>
+
+<!-- ============ ELEMENT E ============ -->
+<section id="e">
+<div class="tag">Element E</div><h2>STEM Career Investigation</h2>
+<p class="mute">Three careers that could shape our design.</p>
+<div class="grid">
+<div class="card"><b>Industrial Designer</b><p class="mute">Balances look, usability, comfort, and cost. Could help our pendant look like real jewelry while staying functional.</p></div>
+<div class="card"><b>Mechanical Engineer</b><p class="mute">Designs and tests moving parts. Could help make our slide and click mechanisms smooth, quiet, and reliable.</p></div>
+<div class="card"><b>Materials Engineer</b><p class="mute">Compares strength, weight, durability, and cost. Could guide metal vs. 3D-printed plastic.</p></div>
+</div>
+<div class="card"><b>STEM in action:</b> <i>Science</i> (friction, motion, sound) · <i>Technology</i> (CAD, 3D printing) · <i>Engineering</i> (the design process) · <i>Math</i> (dimensions, cost, test data). Together they help us choose evidence over assumptions.</div>
+</section>
+
+<!-- ============ ELEMENT F ============ -->
+<section id="f">
+<div class="tag">Element F</div><h2>Life Cycle, Ethics & Preliminary Design</h2>
+<h3>Product Life Cycle</h3>
+<div class="grid">
+<div class="card"><b>Raw materials</b><p class="mute">Mining and refining metals has big impacts, so recycled metal or reused jewelry parts could help.</p></div>
+<div class="card"><b>Manufacturing</b><p class="mute">3D printing allows quick changes but uses electricity and creates failed prints.</p></div>
+<div class="card"><b>Transport</b><p class="mute">Small and light, with possible local production.</p></div>
+<div class="card"><b>Use</b><p class="mute">Durable, swappable parts reduce replacements.</p></div>
+<div class="card"><b>End of life</b><p class="mute">Separable parts and labeled materials make reuse or recycling easier.</p></div>
+</div>
+<h3>Ethical Justification</h3>
+<ul>
+<li><b>Honest claims:</b> this is a sensory fidget, not a medical treatment for anxiety or ADHD.</li>
+<li><b>Benefits:</b> portable, quiet, affordable, no batteries or electronics, and it looks like everyday jewelry.</li>
+<li><b>Risks:</b> loose parts (choking), chain snagging, noise, and manufacturing waste. We will reduce each before calling the design ready.</li>
+<li><b>Decision:</b> continuing development is justified as long as we keep addressing safety, reliability, and realistic expectations.</li></ul>
+<h3>Preliminary Design Review</h3>
+<div class="card">Recommended concept: a <b>compact, jewelry-inspired tactile pendant</b> with an optional necklace or keychain attachment. Prototype first in 3D-printed plastic, with metal considered for high-wear spots.
+<ul><li><b>Tests:</b> function, noise, durability (repeated use), and reviewer ratings on comfort, appearance, and discreetness.</li>
+<li><b>Next steps:</b> finalize CAD, set measurements, build a bill of materials, build the prototype, test, and improve.</li></ul></div>
+<details><summary>Selected references</summary>
+<p class="mute">Schoenen et al. (2025), <i>School Psychology Review</i> · Kriescher et al. (2023), <i>Intervention in School and Clinic</i> · Morris (2017), Tufts Now · APA (2024) · Faludi et al. (2015) · Thammaraksa et al. (2017) · Khan et al. (2023) · U.S. Bureau of Labor Statistics, Occupational Outlook Handbook.</p></details>
+</section>
+
+<!-- ============ ELEMENT G ============ -->
+<section id="g">
+<div class="tag">Element G</div><h2>Prototype & Testing</h2>
+<div class="card soon">✦ Coming soon ✦<br><span class="mute">Prototype build, test results, and final reflection will appear here.</span></div>
+</section>
+</main>
+
+<footer>Team Triple A · Engineering Capstone Portfolio ✦</footer>
+
+<script>
+/* ===== EDIT HERE: survey numbers for the bar charts (out of 129 responses) ===== */
+var CHARTS={
+"b-stress":[["Schoolwork or studying",82],["Tests, presentations, speaking",71],["Personal worries",70],["Too many responsibilities",66],["Crowded or noisy places",47]],
+"b-feat":[["Something soft to squeeze",71],["Smooth, quiet mechanism",55],["Buttons to press",54],["Clicking or popping",48],["Parts that slide",45],["Wheel or dial",41],["Gears",41],["Different textures",32],["Electronic lights",13]],
+"b-price":[["Under $5",23],["$5–$10",54],["$11–$15",25],["$16–$20",8],["Over $20",1],["Would not buy",18]]
+};
+for(var id in CHARTS){var el=document.getElementById(id);CHARTS[id].forEach(function(r){var d=document.createElement("div");d.className="bar";d.innerHTML="<span>"+r[0]+"</span><i style='width:"+Math.round(r[1]/90*100)+"%'></i><span>"+r[1]+"</span>";el.appendChild(d)})}
+
+/* starfield */
+(function(){var c=document.getElementById("sky"),x=c.getContext("2d"),S=[],W,H;
+function init(){W=c.width=innerWidth;H=c.height=innerHeight;S=[];for(var i=0;i<Math.min(170,W*H/9000);i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6.3,s:Math.random()*.02+.005,g:Math.random()<.12})}
+function draw(t){x.clearRect(0,0,W,H);S.forEach(function(s){var a=.45+.55*Math.sin(s.p+t*s.s*.06);x.globalAlpha=a;x.fillStyle=s.g?"#f6d98b":"#fff";x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill()});x.globalAlpha=1}
+init();addEventListener("resize",init);
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){draw(0);document.querySelectorAll(".shoot").forEach(function(e){e.remove()})}
+else{(function loop(t){draw(t);requestAnimationFrame(loop)})(0)}})();
+</script>
+</body>
+</html>
